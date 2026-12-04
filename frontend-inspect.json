@@ -1,0 +1,61 @@
+[
+    {
+        "Name": "lab_frontend",
+        "Id": "089070c0265ec8e0b21ae256a91557208cf443e8ae97bff894c40f8e8da1bef8",
+        "Created": "2026-12-04T16:56:28.391476734Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "dfef7083067680d6b50b0a81147dd504e3adb9c38fbb954f31ce171d3cd32f0a",
+            "com.docker.compose.network": "frontend",
+            "com.docker.compose.project": "linux-traefik-security",
+            "com.docker.compose.version": "5.8.1"
+        },
+        "Containers": {
+            "05e2fb84841986a9966da0a87f3f90da34cb658cc04f0a9c12e9b78fb909ce8c": {
+                "Name": "linux-traefik-security-web-1",
+                "EndpointID": "e356e20074ed77f9c0b3c3117028ed697e4d40e9164d38ceaa72ceaf7f163d96",
+                "MacAddress": "96:f6:d1:31:ed:3f",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            },
+            "d67b81854979578c42822e4662ffb1e10835db858fee659276766d4e1214bb87": {
+                "Name": "linux-traefik-security-traefik-1",
+                "EndpointID": "760f2b6352001f20e038291a3ef5adaa33644040988258ab1d23c36546a6ebb0",
+                "MacAddress": "62:58:ea:7b:82:64",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.18.0.0/16": {
+                        "IPsInUse": 5,
+                        "DynamicIPsAvailable": 65531
+                    }
+                }
+            }
+        }
+    }
+]

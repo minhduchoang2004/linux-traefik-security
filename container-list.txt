@@ -1,0 +1,5 @@
+CONTAINER ID   IMAGE          COMMAND                  CREATED          STATUS                      PORTS                                     NAMES
+05e2fb848419   nginx:alpine   "/docker-entrypoint.…"   25 minutes ago   Up 25 minutes               80/tcp                                    linux-traefik-security-web-1
+db53e2fcc12e   mariadb:11     "docker-entrypoint.s…"   25 minutes ago   Up 25 minutes               3306/tcp                                  linux-traefik-security-db-1
+d67b81854979   traefik:v3     "/entrypoint.sh --pr…"   25 minutes ago   Up 25 minutes               0.0.0.0:8080->80/tcp, [::]:8080->80/tcp   linux-traefik-security-traefik-1
+f1ad937540cb   hello-world    "/hello"                 55 minutes ago   Exited (0) 55 minutes ago                                             fervent_carver

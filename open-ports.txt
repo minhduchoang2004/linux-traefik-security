@@ -1,0 +1,12 @@
+Netid State  Recv-Q Send-Q    Local Address:Port Peer Address:PortProcess                                                                                                                            
+udp   UNCONN 0      0            127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=594,fd=18))               uid:990 ino:7478 sk:1 cgroup:/system.slice/systemd-resolved.service <->   
+udp   UNCONN 0      0         127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=594,fd=16))               uid:990 ino:7476 sk:2 cgroup:/system.slice/systemd-resolved.service <->   
+udp   UNCONN 0      0      10.0.2.15%enp0s3:68        0.0.0.0:*    users:(("systemd-network",pid=836,fd=33))               uid:998 ino:10456 sk:3 cgroup:/system.slice/systemd-networkd.service <->  
+udp   UNCONN 0      0             127.0.0.1:323       0.0.0.0:*    users:(("chronyd",pid=1088,fd=4))                       ino:13907 sk:4 cgroup:/system.slice/chrony.service <->                    
+udp   UNCONN 0      0                 [::1]:323          [::]:*    users:(("chronyd",pid=1088,fd=5))                       ino:13908 sk:1001 cgroup:/system.slice/chrony.service v6only:1 <->        
+tcp   LISTEN 0      4096            0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=1591,fd=3),("systemd",pid=1,fd=172)) ino:12786 sk:1002 cgroup:/system.slice/ssh.socket <->                     
+tcp   LISTEN 0      4096      127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=594,fd=17))               uid:990 ino:7477 sk:1003 cgroup:/system.slice/systemd-resolved.service <->
+tcp   LISTEN 0      4096         127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=594,fd=19))               uid:990 ino:7479 sk:1004 cgroup:/system.slice/systemd-resolved.service <->
+tcp   LISTEN 0      4096            0.0.0.0:8080      0.0.0.0:*    users:(("docker-proxy",pid=3537,fd=8))                  ino:25666 sk:1005 cgroup:/system.slice/docker.service <->                 
+tcp   LISTEN 0      4096               [::]:22           [::]:*    users:(("sshd",pid=1591,fd=4),("systemd",pid=1,fd=173)) ino:12790 sk:1006 cgroup:/system.slice/ssh.socket v6only:1 <->            
+tcp   LISTEN 0      4096               [::]:8080         [::]:*    users:(("docker-proxy",pid=3544,fd=8))                  ino:25667 sk:1007 cgroup:/system.slice/docker.service v6only:1 <->        

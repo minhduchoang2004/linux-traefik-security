@@ -1,0 +1,55 @@
+
+services:
+  traefik:
+    image: traefik:v3
+    command:
+      - "--providers.docker=true"
+      - "--providers.docker.exposedbydefault=false"
+      - "--providers.docker.network=lab_frontend"
+      - "--entrypoints.web.address=:80"
+    ports:
+      - "8080:80"
+    volumes:
+      - "/var/run/docker.sock:/var/run/docker.sock:ro"
+    networks:
+      - frontend
+    restart: unless-stopped
+
+  web:
+    image: nginx:alpine
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=lab_frontend"
+      - "traefik.http.routers.web.rule=PathPrefix(`/`)"
+      - "traefik.http.routers.web.entrypoints=web"
+      - "traefik.http.services.web.loadbalancer.server.port=80"
+    networks:
+      - frontend
+      - backend
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_ROOT_PASSWORD: "LabRootPass_ChangeMe"
+      MARIADB_DATABASE: app
+      MARIADB_USER: appuser
+      MARIADB_PASSWORD: "LabAppPass_ChangeMe"
+    volumes:
+      - db_data:/var/lib/mysql
+    networks:
+      - backend
+    restart: unless-stopped
+
+networks:
+  frontend:
+    name: lab_frontend
+    driver: bridge
+
+  backend:
+    name: lab_backend
+    driver: bridge
+    internal: true
+
+volumes:
+  db_data:
