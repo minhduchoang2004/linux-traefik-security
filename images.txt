@@ -1,5 +1,0 @@
-IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
-hello-world:latest   1e4c05b897a7       25.9kB         9.49kB   U    
-mariadb:11           f9c8e1499321        468MB          111MB   U    
-nginx:alpine         7fc0fb4af7bf        103MB         29.7MB   U    
-traefik:v3           00c9734983e7        293MB         65.1MB   U    
