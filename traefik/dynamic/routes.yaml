@@ -1,0 +1,19 @@
+http:
+  routers:
+    web-router:
+      rule: "Host(`lab.test`)"
+      entryPoints:
+        - websecure
+      service: web-service
+      tls: {}
+
+  services:
+    web-service:
+      loadBalancer:
+        servers:
+          - url: "http://web:80"
+
+tls:
+  certificates:
+    - certFile: "/certs/lab.crt"
+      keyFile: "/certs/lab.key"
