@@ -46,13 +46,14 @@ Ket qua mong doi: Ca 3 container traefik, web, db deu o trang thai Up, rieng db 
 Chay cac lenh sau de xac minh chuyen huong HTTPS, chung chi TLS va truy van MariaDB:
 
     # 1. Kiem tra chuyen huong HTTP (8080) -> HTTPS (8443) (TC06)
-    curl -I [http://lab.test:8080](http://lab.test:8080)
+    curl -I http://lab.test:8080
 
     # 2. Kiem tra HTTPS voi chung chi tu ky (TC03, TC04)
-    curl --cacert traefik/certs/lab.crt -I [https://lab.test:8443](https://lab.test:8443)
+    curl --cacert traefik/certs/lab.crt \ -I https://lab.test:8443
 
     # 3. Kiem tra trang web hien thi du lieu tu MariaDB (TC01, TC02)
-    curl --cacert traefik/certs/lab.crt [https://lab.test:8443](https://lab.test:8443)
+    curl --cacert traefik/certs/lab.crt \
+  https://lab.test:8443
 
 Ket qua mong doi: Lenh 1 tra ve Location: [https://lab.test:8443/](https://lab.test:8443/); lenh 2 tra ve HTTP/2 200; lenh 3 in ra ma HTML chua Database Status: Connected cung danh sach 3 san pham (Keyboard, Mouse, Monitor).
 

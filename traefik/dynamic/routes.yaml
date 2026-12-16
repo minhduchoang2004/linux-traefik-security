@@ -1,11 +1,4 @@
 http:
-  middlewares:
-    redirect-to-8443:
-      redirectScheme:
-        scheme: https
-        port: "8443"
-        permanent: true
-
   routers:
     web-router:
       rule: "Host(`lab.test`)"
