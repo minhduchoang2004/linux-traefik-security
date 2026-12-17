@@ -8,7 +8,7 @@ Tai lieu huong dan chi tiet danh cho cac thanh vien (TV2, TV3) trien khai dong b
 - db (mariadb:11.4): Co so du lieu khoi tao tu dong bang products tu database/init.sql.
 
 ## 2. Tao file .env va thiet lap mat khau
-Tao ban sao tu .env.example va sinh mat khau ngau nhien cho co so du lieu (khong commit file .env len Git):
+Tao ban sao tu .env.example va sinh mat khau ngau nhien cho co so du lieu (khong commit file .env len Git). Chi tao file .env va mat khau khi trien khai lan dau. Neu Database da hoat dong, giu nguyen file .env hien tai. Khong ghi de mat khau cu.:
 
     cp .env.example .env
     chmod 600 .env
@@ -46,21 +46,21 @@ Ket qua mong doi: Ca 3 container traefik, web, db deu o trang thai Up, rieng db 
 Chay cac lenh sau de xac minh chuyen huong HTTPS, chung chi TLS va truy van MariaDB:
 
     # 1. Kiem tra chuyen huong HTTP (8080) -> HTTPS (8443) (TC06)
-    curl -I [http://lab.test:8080](http://lab.test:8080)
+    curl -I http://lab.test:8080
 
     # 2. Kiem tra HTTPS voi chung chi tu ky (TC03, TC04)
-    curl --cacert traefik/certs/lab.crt -I [https://lab.test:8443](https://lab.test:8443)
+    curl --cacert traefik/certs/lab.crt -I https://lab.test:8443
 
     # 3. Kiem tra trang web hien thi du lieu tu MariaDB (TC01, TC02)
-    curl --cacert traefik/certs/lab.crt [https://lab.test:8443](https://lab.test:8443)
+    curl --cacert traefik/certs/lab.crt https://lab.test:8443
 
 Ket qua mong doi: Lenh 1 tra ve Location: [https://lab.test:8443/](https://lab.test:8443/); lenh 2 tra ve HTTP/2 200; lenh 3 in ra ma HTML chua Database Status: Connected cung danh sach 3 san pham (Keyboard, Mouse, Monitor).
 
 ## 7. Xu ly cac loi thuong gap
 - permission denied while trying to connect to the Docker daemon socket: User hien tai chua co quyen chay Docker. Khac phuc bang cach them sudo truoc lenh docker compose, hoac chay sudo usermod -aG docker $USER roi dang xuat/dang nhap lai.
-- Loi 503 Service Unavailable hoac Database Status: Unavailable khi truy cap web: Container db chua khoi tao xong du lieu hoac sai mat khau trong .env. Chay docker compose logs db de kiem tra; neu can khoi tao lai tu dau, chay docker compose down -v && docker compose up -d --build.
+- Loi 503 Service Unavailable hoac Database Status: Unavailable khi truy cap web: Container db chua khoi tao xong du lieu hoac sai mat khau trong .env. Chay docker compose logs db de kiem tra; neu can khoi tao lai tu dau.
 - Loi xung dot cong 8080 hoac 8443 (address already in use): Co dich vu khac dang chiem cong tren may host. Kiem tra bang sudo ss -tulpn | grep -E '8080|8443' va tat dich vu xung dot truoc khi chay lai.
-- Chuyen huong sai cong (ve [https://lab.test/](https://lab.test/) thay vi :8443): Dam bao ca --entrypoints.web.http.redirections.entrypoint.to=websecure trong compose.yaml va middleware redirect-to-8443 (port: "8443") trong traefik/dynamic/routes.yaml deu da duoc nap.
+- Chuyen huong sai cong (ve [https://lab.test/](https://lab.test/) thay vi :8443): Dam bao entrypoint.to=:8443 trong compose.yaml trong traefik/dynamic/routes.yaml deu da duoc nap.
 
 ### Warning: Docker Volume Data Loss
 
@@ -149,3 +149,9 @@ After correcting the configuration, validate and restart the services:
     docker compose up -d
 
 Retest HTTP redirection and HTTPS access.
+## 8. Current Limitations
+
+- V1 Baseline uses a self-signed TLS certificate for the local domain lab.test.
+- Let's Encrypt and automatic certificate renewal will be implemented in a later stage.
+- Network segmentation, container hardening and security headers will be implemented by Member 2.
+- Member 3 will perform independent baseline and hardened system assessments.
