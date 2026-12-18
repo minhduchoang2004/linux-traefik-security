@@ -17,12 +17,30 @@ services:
       - ./traefik/dynamic:/etc/traefik/dynamic:ro
       - ./traefik/certs:/certs:ro
     networks:
-      - lab_net
+      - frontend
     restart: unless-stopped
-
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    mem_limit: 128m
+    cpus: 0.50
+    pids_limit: 50
   web:
     build:
       context: ./app
+    read_only: true
+
+    tmpfs:
+      - /tmp
+      - /var/run/apache2
+      - /var/lock/apache2
+      - /var/log/apache2
     environment:
       DB_HOST: ${DB_HOST}
       DB_NAME: ${DB_NAME}
@@ -32,11 +50,24 @@ services:
       db:
         condition: service_healthy
     networks:
-      - lab_net
+      - frontend
+      - backend
     restart: unless-stopped
-
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 256m
+    cpus: 1.00
+    pids_limit: 100
   db:
     image: mariadb:11.4
+    read_only: true
+
+    tmpfs:
+      - /tmp
+      - /run/mysqld
+
     environment:
       MARIADB_DATABASE: ${DB_NAME}
       MARIADB_USER: ${DB_USER}
@@ -52,12 +83,19 @@ services:
       retries: 10
       start_period: 20s
     networks:
-      - lab_net
+      - backend
     restart: unless-stopped
-
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 1.00
+    pids_limit: 100
 networks:
-  lab_net:
+  frontend:
     driver: bridge
+  backend:
+    driver: bridge
+    internal: true
 
 volumes:
   db_data:
