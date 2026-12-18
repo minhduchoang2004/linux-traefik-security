@@ -1,13 +1,14 @@
 http:
   routers:
     web-router:
-      rule: "Host(`lab.test`)"
+      rule: "Host(`group3-traefik.duckdns.org`)"
       entryPoints:
         - websecure
       service: web-service
       middlewares:
         - security-headers
-      tls: {}
+      tls:
+        certResolver: letsencrypt
 
   middlewares:
     security-headers:
@@ -25,8 +26,3 @@ http:
       loadBalancer:
         servers:
           - url: "http://web:80"
-
-tls:
-  certificates:
-    - certFile: "/certs/lab.crt"
-      keyFile: "/certs/lab.key"
