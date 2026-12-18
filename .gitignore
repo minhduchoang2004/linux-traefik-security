@@ -1,0 +1,11 @@
+.env
+.env.local
+traefik/certs/*
+*.key
+*.pem
+acme.json
+*.log
+
+traefik/acme/
+
+.envx
