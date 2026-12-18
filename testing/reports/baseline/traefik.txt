@@ -1,0 +1,86 @@
+
+Report Summary
+
+┌────────────────────────────┬──────────┬─────────────────┐
+│           Target           │   Type   │ Vulnerabilities │
+├────────────────────────────┼──────────┼─────────────────┤
+│ traefik:v3 (alpine 3.25.1) │  alpine  │       12        │
+├────────────────────────────┼──────────┼─────────────────┤
+│ usr/local/bin/traefik      │ gobinary │        2        │
+└────────────────────────────┴──────────┴─────────────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+
+traefik:v3 (alpine 3.25.1)
+==========================
+Total: 12 (UNKNOWN: 0, LOW: 3, MEDIUM: 6, HIGH: 3, CRITICAL: 0)
+
+┌───────────────┬─────────────────┬──────────┬────────┬───────────────────┬───────────────┬────────────────────────────────────────────────────────────┐
+│    Library    │  Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                           Title                            │
+├───────────────┼─────────────────┼──────────┼────────┼───────────────────┼───────────────┼────────────────────────────────────────────────────────────┤
+│ busybox       │ CVE-2026-124747 │ HIGH     │ fixed  │ 1.38.0-r9         │ 1.38.0-r12    │ busybox: Heap buffer overflow in wget FTP resume when the  │
+│               │                 │          │        │                   │               │ resume offset...                                           │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124747                │
+│               ├─────────────────┼──────────┤        │                   ├───────────────┼────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38753  │ MEDIUM   │        │                   │ 1.38.0-r10    │ busybox: Busybox: Denial of Service via crafted AWK script │
+│               │                 │          │        │                   │               │ in awk_sub() function...                                   │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38753                 │
+│               ├─────────────────┤          │        │                   ├───────────────┼────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38755  │          │        │                   │ 1.38.0-r13    │ busybox: Busybox: Denial of Service via heap overflow in   │
+│               │                 │          │        │                   │               │ evalcommand() function                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38755                 │
+│               ├─────────────────┼──────────┤        │                   ├───────────────┼────────────────────────────────────────────────────────────┤
+│               │ CVE-2025-60876  │ LOW      │        │                   │ 1.38.0-r11    │ busybox: BusyBox wget: HTTP request-target allows header   │
+│               │                 │          │        │                   │               │ injection                                                  │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-60876                 │
+├───────────────┼─────────────────┼──────────┤        │                   ├───────────────┼────────────────────────────────────────────────────────────┤
+│ busybox-binsh │ CVE-2026-124747 │ HIGH     │        │                   │ 1.38.0-r12    │ busybox: Heap buffer overflow in wget FTP resume when the  │
+│               │                 │          │        │                   │               │ resume offset...                                           │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124747                │
+│               ├─────────────────┼──────────┤        │                   ├───────────────┼────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38753  │ MEDIUM   │        │                   │ 1.38.0-r10    │ busybox: Busybox: Denial of Service via crafted AWK script │
+│               │                 │          │        │                   │               │ in awk_sub() function...                                   │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38753                 │
+│               ├─────────────────┤          │        │                   ├───────────────┼────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38755  │          │        │                   │ 1.38.0-r13    │ busybox: Busybox: Denial of Service via heap overflow in   │
+│               │                 │          │        │                   │               │ evalcommand() function                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38755                 │
+│               ├─────────────────┼──────────┤        │                   ├───────────────┼────────────────────────────────────────────────────────────┤
+│               │ CVE-2025-60876  │ LOW      │        │                   │ 1.38.0-r11    │ busybox: BusyBox wget: HTTP request-target allows header   │
+│               │                 │          │        │                   │               │ injection                                                  │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-60876                 │
+├───────────────┼─────────────────┼──────────┤        │                   ├───────────────┼────────────────────────────────────────────────────────────┤
+│ ssl_client    │ CVE-2026-124747 │ HIGH     │        │                   │ 1.38.0-r12    │ busybox: Heap buffer overflow in wget FTP resume when the  │
+│               │                 │          │        │                   │               │ resume offset...                                           │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-124747                │
+│               ├─────────────────┼──────────┤        │                   ├───────────────┼────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38753  │ MEDIUM   │        │                   │ 1.38.0-r10    │ busybox: Busybox: Denial of Service via crafted AWK script │
+│               │                 │          │        │                   │               │ in awk_sub() function...                                   │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38753                 │
+│               ├─────────────────┤          │        │                   ├───────────────┼────────────────────────────────────────────────────────────┤
+│               │ CVE-2026-38755  │          │        │                   │ 1.38.0-r13    │ busybox: Busybox: Denial of Service via heap overflow in   │
+│               │                 │          │        │                   │               │ evalcommand() function                                     │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-38755                 │
+│               ├─────────────────┼──────────┤        │                   ├───────────────┼────────────────────────────────────────────────────────────┤
+│               │ CVE-2025-60876  │ LOW      │        │                   │ 1.38.0-r11    │ busybox: BusyBox wget: HTTP request-target allows header   │
+│               │                 │          │        │                   │               │ injection                                                  │
+│               │                 │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2025-60876                 │
+└───────────────┴─────────────────┴──────────┴────────┴───────────────────┴───────────────┴────────────────────────────────────────────────────────────┘
+
+usr/local/bin/traefik (gobinary)
+================================
+Total: 2 (UNKNOWN: 0, LOW: 0, MEDIUM: 0, HIGH: 2, CRITICAL: 0)
+
+┌──────────────────┬────────────────┬──────────┬────────┬───────────────────┬───────────────┬──────────────────────────────────────────────────────────────┐
+│     Library      │ Vulnerability  │ Severity │ Status │ Installed Version │ Fixed Version │                            Title                             │
+├──────────────────┼────────────────┼──────────┼────────┼───────────────────┼───────────────┼──────────────────────────────────────────────────────────────┤
+│ golang.org/x/net │ CVE-2026-97044 │ HIGH     │ fixed  │ v0.63.0           │ 0.64.0        │ net/http: golang: golang: Denial of Service via unrestricted │
+│                  │                │          │        │                   │               │ DNS label length in...                                       │
+│                  │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-97044                   │
+│                  ├────────────────┤          │        │                   │               ├──────────────────────────────────────────────────────────────┤
+│                  │ CVE-2026-97047 │          │        │                   │               │ A malicious backend returning a very large number of         │
+│                  │                │          │        │                   │               │ trailers could ca...                                         │
+│                  │                │          │        │                   │               │ https://avd.aquasec.com/nvd/cve-2026-97047                   │
+└──────────────────┴────────────────┴──────────┴────────┴───────────────────┴───────────────┴──────────────────────────────────────────────────────────────┘
