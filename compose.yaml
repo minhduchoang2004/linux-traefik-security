@@ -10,14 +10,21 @@ services:
       - "--entrypoints.web.http.redirections.entrypoint.permanent=true"
       - "--entrypoints.web.http.redirections.entrypoint.to=:8443"
       - "--accesslog=true"
+      - "--certificatesresolvers.letsencrypt.acme.email=${ACME_EMAIL}"
+      - "--certificatesresolvers.letsencrypt.acme.storage=/acme/acme.json"
+      - "--certificatesresolvers.letsencrypt.acme.dnschallenge=true"
+      - "--certificatesresolvers.letsencrypt.acme.dnschallenge.provider=duckdns"
+      - "--certificatesresolvers.letsencrypt.acme.caserver=https://acme-v02.api.letsencrypt.org/directory"
     ports:
       - "127.0.0.1:8080:80"
       - "127.0.0.1:8443:443"
     volumes:
       - ./traefik/dynamic:/etc/traefik/dynamic:ro
-      - ./traefik/certs:/certs:ro
+      - ./traefik/acme:/acme:rw
     networks:
       - frontend
+    environment:
+      DUCKDNS_TOKEN: ${DUCKDNS_TOKEN}
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true

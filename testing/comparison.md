@@ -187,3 +187,38 @@ The final image assessment recorded a reduction from 3377 to 1766 vulnerability 
 This reduction reflects differences in the assessed images and should be distinguished from the benefits of runtime configuration hardening.
 
 V2 demonstrates improved security controls within the defined laboratory scope. Public certificate automation and remaining security limitations must be considered before production use.
+## 10. Final ACME Deployment
+
+Following the V2 assessment, Let's Encrypt automation
+was implemented using Traefik ACME and DuckDNS DNS-01.
+
+| Test | Final Result |
+|---|---|
+| TC15 - Let's Encrypt Automation | Pass |
+| Production certificate issuance | Pass |
+| Trusted HTTPS | Pass |
+| HTTP to HTTPS redirection | Pass |
+| Database connectivity | Pass |
+| Security headers | Pass |
+| ACME storage protection | Pass |
+
+Domain: group3-traefik.duckdns.org.
+
+Certificate issuer: Let's Encrypt YR1.
+
+Certificate validity: December 18, 2026 to March 18, 2027.
+
+Evidence:
+
+- screenshots/acme/ACME-01-production-certificate.png
+- screenshots/acme/ACME-02-trusted-https.png
+- screenshots/acme/ACME-03-final-system-status.png
+
+The final deployment preserves V2 hardening while
+introducing publicly trusted TLS certificates.
+
+TC15 was completed in the final deployment.
+The historical V1 and V2 results remain unchanged.
+
+Automatic renewal is configured but has not yet been
+observed through an actual renewal cycle.

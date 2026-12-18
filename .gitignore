@@ -5,3 +5,7 @@ traefik/certs/*
 *.pem
 acme.json
 *.log
+
+traefik/acme/
+
+.envx
