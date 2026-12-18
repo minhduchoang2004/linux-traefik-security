@@ -11,6 +11,6 @@ Evidence includes:
 - Docker network isolation
 - Resource limits
 - HTTPS response status
-- Five HTTP security response headers
+- Six HTTP security response headers, including Content-Security-Policy (CSP)
 - TLS certificate validation
 - GitHub pull request and merge status
