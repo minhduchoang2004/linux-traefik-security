@@ -5,7 +5,19 @@ http:
       entryPoints:
         - websecure
       service: web-service
+      middlewares:
+        - security-headers
       tls: {}
+
+  middlewares:
+    security-headers:
+      headers:
+        customResponseHeaders:
+          X-Content-Type-Options: "nosniff"
+          X-Frame-Options: "SAMEORIGIN"
+          Referrer-Policy: "strict-origin-when-cross-origin"
+          Permissions-Policy: "camera=(), microphone=(), geolocation=()"
+          Strict-Transport-Security: "max-age=31536000"
 
   services:
     web-service:
